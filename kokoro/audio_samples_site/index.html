@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kokoro TTS Voice Samples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+            position: relative;
+        }
+
+        .header-links {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .icon-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .icon-link:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .icon-link svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            outline: none;
+            transition: transform 0.2s;
+        }
+
+        .search-input:focus {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .voice-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .voice-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .voice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .voice-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .voice-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-af { background: #ffeaa7; color: #d63031; }
+        .badge-am { background: #74b9ff; color: #0984e3; }
+        .badge-bf { background: #fab1a0; color: #e17055; }
+        .badge-bm { background: #a29bfe; color: #6c5ce7; }
+        .badge-ef { background: #ff7675; color: #fff; }
+        .badge-em { background: #fd79a8; color: #fff; }
+        .badge-ff { background: #fdcb6e; color: #e17055; }
+        .badge-hf { background: #55efc4; color: #00b894; }
+        .badge-hm { background: #81ecec; color: #00cec9; }
+        .badge-if { background: #ffeaa7; color: #fdcb6e; }
+        .badge-im { background: #dfe6e9; color: #2d3436; }
+        .badge-jf { background: #ff7675; color: #fff; }
+        .badge-jm { background: #74b9ff; color: #0984e3; }
+        .badge-pf { background: #a29bfe; color: #6c5ce7; }
+        .badge-pm { background: #fd79a8; color: #fff; }
+        .badge-zf { background: #fab1a0; color: #e17055; }
+        .badge-zm { background: #55efc4; color: #00b894; }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .stats {
+            text-align: center;
+            color: white;
+            margin-top: 2rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .no-results {
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            padding: 3rem;
+            display: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .voice-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-links {
+                position: static;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-links">
+                <a href="https://github.com/hexgrad/kokoro?tab=readme-ov-file" target="_blank" class="icon-link" title="View on GitHub">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                </a>
+                <a href="https://huggingface.co/hexgrad/Kokoro-82M/tree/main/voices" target="_blank" class="icon-link" title="View Voice Files on HuggingFace">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </a>
+            </div>
+            <h1>🎙️ Kokoro TTS Voice Samples</h1>
+            <p class="subtitle">Explore 54 high-quality text-to-speech voices</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search voices by name...">
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="af">American Female</button>
+            <button class="filter-btn" data-filter="am">American Male</button>
+            <button class="filter-btn" data-filter="bf">British Female</button>
+            <button class="filter-btn" data-filter="bm">British Male</button>
+            <button class="filter-btn" data-filter="other">Other</button>
+        </div>
+
+        <div class="voice-grid" id="voiceGrid"></div>
+        <div class="no-results" id="noResults">No voices found matching your search.</div>
+
+        <div class="stats" id="stats"></div>
+    </div>
+
+    <script>
+        const voices = [
+            "af_alloy", "af_aoede", "af_bella", "af_heart", "af_jessica", "af_kore",
+            "af_nicole", "af_nova", "af_river", "af_sarah", "af_sky",
+            "am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael",
+            "am_onyx", "am_puck", "am_santa",
+            "bf_alice", "bf_emma", "bf_isabella", "bf_lily",
+            "bm_daniel", "bm_fable", "bm_george", "bm_lewis",
+            "ef_dora", "em_alex", "em_santa",
+            "ff_siwis",
+            "hf_alpha", "hf_beta", "hm_omega", "hm_psi",
+            "if_sara", "im_nicola",
+            "jf_alpha", "jf_gongitsune", "jf_nezumi", "jf_tebukuro", "jm_kumo",
+            "pf_dora", "pm_alex", "pm_santa",
+            "zf_xiaobei", "zf_xiaoni", "zf_xiaoxiao", "zf_xiaoyi",
+            "zm_yunjian", "zm_yunxi", "zm_yunxia", "zm_yunyang"
+        ];
+
+        const prefixLabels = {
+            af: "American Female", am: "American Male",
+            bf: "British Female", bm: "British Male",
+            ef: "European Female", em: "European Male",
+            ff: "French Female", hf: "Hindi Female (Indian)", hm: "Hindi Male (Indian)",
+            if: "Italian Female", im: "Italian Male",
+            jf: "Japanese Female", jm: "Japanese Male",
+            pf: "Portuguese Female", pm: "Portuguese Male",
+            zf: "Chinese Female", zm: "Chinese Male"
+        };
+
+        function getPrefix(voice) {
+            return voice.substring(0, 2);
+        }
+
+        function createVoiceCard(voice, index) {
+            const prefix = getPrefix(voice);
+            const label = prefixLabels[prefix] || "Other";
+            const displayName = voice.split('_').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+
+            const card = document.createElement('div');
+            card.className = 'voice-card';
+            card.dataset.voice = voice.toLowerCase();
+            card.dataset.prefix = prefix;
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            card.innerHTML = `
+                <div class="voice-header">
+                    <div class="voice-name">${displayName}</div>
+                    <span class="voice-badge badge-${prefix}">${label}</span>
+                </div>
+                <audio controls preload="none">
+                    <source src="audio_files/${voice}.wav" type="audio/wav">
+                    Your browser does not support audio playback.
+                </audio>
+            `;
+
+            return card;
+        }
+
+        function renderVoices(filteredVoices = voices) {
+            const grid = document.getElementById('voiceGrid');
+            const noResults = document.getElementById('noResults');
+            
+            grid.innerHTML = '';
+            
+            if (filteredVoices.length === 0) {
+                noResults.style.display = 'block';
+                grid.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                grid.style.display = 'grid';
+                filteredVoices.forEach((voice, index) => {
+                    grid.appendChild(createVoiceCard(voice, index));
+                });
+            }
+
+            updateStats(filteredVoices.length);
+        }
+
+        function updateStats(count) {
+            document.getElementById('stats').textContent = 
+                `Showing ${count} of ${voices.length} voices`;
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            
+            let filtered = voices.filter(voice => {
+                const prefix = getPrefix(voice);
+                const label = prefixLabels[prefix] || "Other";
+                return voice.toLowerCase().includes(searchTerm) || 
+                       label.toLowerCase().includes(searchTerm);
+            });
+            
+            if (activeFilter !== 'all') {
+                if (activeFilter === 'other') {
+                    filtered = filtered.filter(voice => 
+                        !['af', 'am', 'bf', 'bm'].includes(getPrefix(voice))
+                    );
+                } else {
+                    filtered = filtered.filter(voice => getPrefix(voice) === activeFilter);
+                }
+            }
+            
+            renderVoices(filtered);
+        });
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                
+                let filtered = voices;
+                
+                if (searchTerm) {
+                    filtered = filtered.filter(voice => voice.toLowerCase().includes(searchTerm));
+                }
+                
+                if (filter !== 'all') {
+                    if (filter === 'other') {
+                        filtered = filtered.filter(voice => 
+                            !['af', 'am', 'bf', 'bm'].includes(getPrefix(voice))
+                        );
+                    } else {
+                        filtered = filtered.filter(voice => getPrefix(voice) === filter);
+                    }
+                }
+                
+                renderVoices(filtered);
+            });
+        });
+
+        // Initial render
+        renderVoices();
+
+        // Pause all other audio players when one starts playing
+        document.addEventListener('play', function(e) {
+            const audios = document.querySelectorAll('audio');
+            audios.forEach(audio => {
+                if (audio !== e.target) {
+                    audio.pause();
+                }
+            });
+        }, true);
+    </script>
+</body>
+</html>

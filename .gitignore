@@ -1,0 +1,8 @@
+.video_gen/
+outputs/
+logs/
+scripts/*.txt
+bg_audio/*
+bg_videos/*
+video_gen.properties
+ytdl_cookies.txt

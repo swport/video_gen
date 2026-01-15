@@ -1,0 +1,38 @@
+
+// Update the script file
+
+// Generate the audio
+python kokoro/kokoro_tts.py --voice "kokoro/voices/nicole_mix_1.pt" --text-file script.txt --lang-code a
+
+// Create the video with the generated audio
+python pymovie/movie.py -a "outputs/output.wav" -o "outputs/output_1.mp4" --bg-video "bg_videos/sample.webm" --bg-overlay "1"
+
+// Burn caption using whisper
+
+
+
+
+
+ffmpeg -y \
+-stream_loop -1 -i bg_videos/sample.webm \
+-i outputs/output.wav \
+-filter_complex "color=black@0.4:s=1080x1920[ov];
+                 [0:v]scale=1080:1920[bg];
+                 [bg][ov]overlay=0:0" \
+-map 0:v -map 1:a \
+-c:v libx264 -pix_fmt yuv420p \
+-c:a aac \
+-shortest output.mp4
+
+
+ffprobe -v error -show_entries format=duration \
+-of default=noprint_wrappers=1:nokey=1 outputs/output.wav
+
+ffmpeg -y \
+-stream_loop -1 -i bg_videos/sample.webm \
+-i outputs/output.wav \
+-vf "scale=1080:1920,drawbox=x=0:y=0:w=iw:h=ih:color=black@0.6:t=fill" \
+-map 0:v -map 1:a \
+-c:v libx264 -pix_fmt yuv420p \
+-c:a aac \
+-shortest output.mp4

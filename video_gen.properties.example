@@ -1,0 +1,5 @@
+script=script.txt
+bg_video=bg_videos/sample.webm
+bg_audio=bg_audio/bg_music_piano.wav
+bg_audio_volume=0.1
+output=outputs/final_video.mp4
