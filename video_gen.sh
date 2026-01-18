@@ -74,15 +74,19 @@ ffmpeg -y \
 -shortest outputs/output_1draft.mp4
 
 ffmpeg -i outputs/output_1draft.mp4 -i assets/black-overlay.png \
--filter_complex "[1:v]scale=1080:1920[scaled];[0:v][scaled]overlay=0:0" \
+-filter_complex "[1:v]scale=1100:1940[scaled];[0:v][scaled]overlay=-10:-10" \
 outputs/output_2draft.mp4
 
 python whisper/burn_caption.py -i "outputs/output_2draft.mp4" -o "outputs/output_3draft.mp4"
 
-ffmpeg -i outputs/output_3draft.mp4 -i "$bg_audio" \
--filter_complex "[1:a]volume=$bg_audio_volume[bg];[0:a][bg]amix=inputs=2:duration=first[a]" \
--map 0:v -map "[a]" \
--c:v copy -c:a aac \
+ffmpeg -i outputs/output_3draft.mp4 -stream_loop -1 -i "$bg_audio" \
+-filter_complex "[0:v]setpts=PTS/1.10[v]; \
+[1:a]volume=${bg_audio_volume}*0.3[bg]; \
+[0:a][bg]amix=inputs=2:duration=first,atempo=1.10[a]" \
+-map "[v]" -map "[a]" \
+-t $DUR \
+-c:v libx264 -preset fast -pix_fmt yuv420p \
+-c:a aac -movflags +faststart \
 "$output"
 
 END_TIME=$(date +%s)
